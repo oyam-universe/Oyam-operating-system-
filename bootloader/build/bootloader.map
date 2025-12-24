@@ -1,0 +1,170 @@
+
+Merging program properties
+
+
+Discarded input sections
+
+ .note.gnu.property
+                0x0000000000000000        0x0 build/main.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+                0x0000000040080000                . = 0x40080000
+                0x0000000040080000                __start = .
+
+.text           0x0000000040080000      0xaa8
+ *(.text.entry)
+ .text.entry    0x0000000040080000      0x240 build/arch/arm64/entry.o
+                0x0000000040080000                _entry
+                0x0000000040080228                lower_el_handler
+                0x000000004008022c                lower_el_irq
+ *(.text.boot)
+ .text.boot     0x0000000040080240       0x48 build/arch/arm64/boot.o
+                0x0000000040080240                _start
+ *(.text*)
+ .text          0x0000000040080288        0x0 build/arch/arm64/boot.o
+ .text          0x0000000040080288        0x0 build/arch/arm64/entry.o
+ *fill*         0x0000000040080288       0x18 
+ .text          0x00000000400802a0       0x7c build/arch/arm64/uart.o
+                0x00000000400802a0                uart_init
+                0x00000000400802a4                uart_putc
+                0x00000000400802c4                uart_puts
+                0x0000000040080300                uart_getc
+ *fill*         0x000000004008031c        0x4 
+ .text          0x0000000040080320        0x8 build/arch/arm64/mmu.o
+                0x0000000040080320                mmu_init
+                0x0000000040080324                setup_identity_mapping
+ *fill*         0x0000000040080328       0x18 
+ .text          0x0000000040080340       0x48 build/arch/arm64/cpu.o
+                0x0000000040080340                get_current_el
+                0x0000000040080348                enable_mmu
+                0x0000000040080360                disable_mmu
+                0x0000000040080380                cpu_idle
+ *fill*         0x0000000040080388       0x18 
+ .text          0x00000000400803a0      0x320 build/arch/arm64/memory.o
+                0x00000000400803a0                mem_init
+                0x00000000400803c0                mem_alloc
+                0x0000000040080400                mem_free
+                0x0000000040080404                mem_dump_info
+ .text          0x00000000400806c0       0xb0 build/arch/arm64/string.o
+                0x00000000400806c0                strcmp
+                0x0000000040080700                strlen
+                0x0000000040080728                memcpy
+                0x0000000040080748                memset
+ *fill*         0x0000000040080770       0x10 
+ .text          0x0000000040080780      0x328 build/main.o
+                0x0000000040080780                jump_to_kernel
+                0x00000000400807c0                boot_main
+                0x00000000400808a0                process_command
+                0x00000000400809e0                boot_shell
+
+.iplt           0x0000000040080aa8        0x0
+ .iplt          0x0000000040080aa8        0x0 build/arch/arm64/boot.o
+
+.rodata         0x0000000040080aa8      0x3a4
+ *(.rodata*)
+ .rodata.str1.8
+                0x0000000040080aa8      0x3a4 build/arch/arm64/memory.o
+                                         0x8b (size before relaxing)
+ .rodata.str1.8
+                0x0000000040080e4c        0x0 build/main.o
+                                        0x32c (size before relaxing)
+
+.eh_frame       0x0000000040080e50      0x248
+ .eh_frame      0x0000000040080e50       0x68 build/arch/arm64/uart.o
+ .eh_frame      0x0000000040080eb8       0x28 build/arch/arm64/mmu.o
+                                         0x40 (size before relaxing)
+ .eh_frame      0x0000000040080ee0       0x50 build/arch/arm64/cpu.o
+                                         0x68 (size before relaxing)
+ .eh_frame      0x0000000040080f30       0x70 build/arch/arm64/memory.o
+                                         0x88 (size before relaxing)
+ .eh_frame      0x0000000040080fa0       0x50 build/arch/arm64/string.o
+                                         0x68 (size before relaxing)
+ .eh_frame      0x0000000040080ff0       0xa8 build/main.o
+                                         0xc0 (size before relaxing)
+
+.rela.dyn       0x0000000040081098        0x0
+ .rela.iplt     0x0000000040081098        0x0 build/arch/arm64/boot.o
+ .rela.text.boot
+                0x0000000040081098        0x0 build/arch/arm64/boot.o
+
+.data           0x0000000040081098        0x0
+ *(.data*)
+ .data          0x0000000040081098        0x0 build/arch/arm64/boot.o
+ .data          0x0000000040081098        0x0 build/arch/arm64/entry.o
+ .data          0x0000000040081098        0x0 build/arch/arm64/uart.o
+ .data          0x0000000040081098        0x0 build/arch/arm64/mmu.o
+ .data          0x0000000040081098        0x0 build/arch/arm64/cpu.o
+ .data          0x0000000040081098        0x0 build/arch/arm64/memory.o
+ .data          0x0000000040081098        0x0 build/arch/arm64/string.o
+ .data          0x0000000040081098        0x0 build/main.o
+
+.igot.plt       0x0000000040081098        0x0
+ .igot.plt      0x0000000040081098        0x0 build/arch/arm64/boot.o
+
+.bss            0x0000000040090000     0x6008
+                0x0000000040090000                _bss_start = .
+ *(.bss*)
+ .bss           0x0000000040090000        0x0 build/arch/arm64/boot.o
+ .bss.stack     0x0000000040090000     0x2000 build/arch/arm64/boot.o
+ .bss           0x0000000040092000        0x0 build/arch/arm64/entry.o
+ .bss           0x0000000040092000        0x0 build/arch/arm64/uart.o
+ .bss           0x0000000040092000        0x0 build/arch/arm64/mmu.o
+ .bss           0x0000000040092000        0x0 build/arch/arm64/cpu.o
+ .bss           0x0000000040092000     0x4008 build/arch/arm64/memory.o
+ .bss           0x0000000040096008        0x0 build/arch/arm64/string.o
+ .bss           0x0000000040096008        0x0 build/main.o
+ *(COMMON)
+                0x0000000040096008                _bss_end = .
+
+.stack          0x0000000040096008        0x8
+                0x0000000040096010                . = ALIGN (0x10)
+ *fill*         0x0000000040096008        0x8 
+ *(.bss.stack)
+                0x0000000040096010                __end = .
+                0x0000000040097000                . = ALIGN (0x1000)
+                0x0000000040097000                __page_table_start = .
+LOAD build/arch/arm64/boot.o
+LOAD build/arch/arm64/entry.o
+LOAD build/arch/arm64/uart.o
+LOAD build/arch/arm64/mmu.o
+LOAD build/arch/arm64/cpu.o
+LOAD build/arch/arm64/memory.o
+LOAD build/arch/arm64/string.o
+LOAD build/main.o
+OUTPUT(build/bootloader.elf elf64-littleaarch64)
+LOAD linker stubs
+
+.comment        0x0000000000000000       0x25
+ .comment       0x0000000000000000       0x25 build/arch/arm64/uart.o
+                                         0x26 (size before relaxing)
+ .comment       0x0000000000000025        0x0 build/arch/arm64/mmu.o
+                                         0x26 (size before relaxing)
+ .comment       0x0000000000000025        0x0 build/arch/arm64/cpu.o
+                                         0x26 (size before relaxing)
+ .comment       0x0000000000000025        0x0 build/arch/arm64/memory.o
+                                         0x26 (size before relaxing)
+ .comment       0x0000000000000025        0x0 build/arch/arm64/string.o
+                                         0x26 (size before relaxing)
+ .comment       0x0000000000000025        0x0 build/main.o
+                                         0x26 (size before relaxing)
+
+.note.GNU-stack
+                0x0000000000000000        0x0
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/arch/arm64/uart.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/arch/arm64/mmu.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/arch/arm64/cpu.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/arch/arm64/memory.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/arch/arm64/string.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/main.o
